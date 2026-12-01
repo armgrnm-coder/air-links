@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hi, I'm Air ✦</title>
+<meta name="description" content="Air (Airie Mae Geronimo): multimedia artist, content designer and social media specialist. Find me everywhere from here.">
+<meta property="og:title" content="Hi, I'm Air ✦">
+<meta property="og:description" content="Multimedia artist, content designer & social media specialist. My first poetry book lands January 2027.">
+<meta property="og:image" content="wivenhoe-park.webp">
+<meta name="theme-color" content="#2f4a2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23f3eedd' stroke='%23b8893a' stroke-width='3'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%237a1a26'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Pinyon+Script&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3eedd;
+    --paper2:#ebe4cc;
+    --ink:#24301f;
+    --forest:#2f4a2a;
+    --moss:#5d7449;
+    --wine:#7a1a26;
+    --crimson:#b3122e;
+    --gold:#b8893a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:#1c2416}
+  body{
+    font-family:"Inter",system-ui,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    position:relative;
+  }
+  /* blurred painting behind the column on wide screens */
+  .backdrop{
+    position:fixed;inset:-40px;z-index:0;
+    background:url("wivenhoe-park.webp") center/cover no-repeat;
+    filter:blur(18px) saturate(.9) brightness(.55);
+  }
+  .page{
+    position:relative;z-index:1;
+    max-width:480px;margin:0 auto;
+    background:var(--paper);
+    box-shadow:0 30px 80px rgba(0,0,0,.55);
+    overflow:hidden;
+  }
+  /* paper grain */
+  .page::after{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:50;
+    opacity:.22;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;height:620px;
+    background:url("wivenhoe-park.webp") 38% center/cover no-repeat;
+    color:var(--paper);
+    text-align:center;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(20,28,16,.38) 0%,rgba(20,28,16,.05) 30%,rgba(20,28,16,0) 55%,rgba(20,28,16,.45) 100%);
+  }
+  .topbar{
+    position:relative;display:flex;justify-content:space-between;align-items:center;
+    padding:18px 20px 0;
+    font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;
+  }
+  .topbar .mono{
+    font-family:"Pinyon Script",cursive;font-size:26px;letter-spacing:0;text-transform:none;line-height:1;
+    border:1px solid rgba(243,238,221,.7);border-radius:50%;width:42px;height:42px;display:grid;place-items:center;padding-top:4px;
+  }
+  .hello{position:relative;margin-top:54px;padding:0 16px}
+  .hello .hi{
+    display:block;font-family:"Pinyon Script",cursive;font-size:64px;line-height:.6;
+    color:var(--paper);text-shadow:0 2px 18px rgba(0,0,0,.35);
+    transform:rotate(-4deg) translateX(-34px);position:relative;z-index:2;
+  }
+  .hello h1{
+    font-family:"Poppins",sans-serif;font-weight:700;
+    font-size:132px;line-height:.85;letter-spacing:-.075em;
+    text-shadow:0 6px 30px rgba(0,0,0,.35);
+    margin-left:-.06em;
+  }
+  .hello h1 span{font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;font-size:110px;margin-left:-.05em}
+  .roles{
+    position:relative;margin-top:16px;line-height:1.9;text-shadow:0 1px 8px rgba(0,0,0,.45);
+    font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;
+    opacity:.95;
+  }
+  .roles i{font-style:normal;color:#e9c46a;margin:0 6px}
+
+  /* gold frame */
+  .frame{
+    position:absolute;left:50%;bottom:-150px;transform:translateX(-50%) rotate(-2deg);z-index:5;
+    width:196px;padding:13px;border-radius:4px;
+    background:
+      linear-gradient(135deg,#6f4a12 0%,#e9c46a 14%,#8d6420 30%,#f7dd8c 46%,#9a6d22 62%,#e8bf5e 80%,#6f4a12 100%);
+    box-shadow:0 18px 38px rgba(0,0,0,.5),inset 0 0 0 2px #4a300a,inset 0 0 0 5px rgba(255,236,170,.55),inset 0 0 0 7px #6f4a12;
+  }
+  .frame::before{
+    content:"";position:absolute;inset:5px;border:2px dotted rgba(74,48,10,.75);border-radius:2px;pointer-events:none;
+  }
+  .frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 20%;
+    border:2px solid #3b2a0c;box-shadow:inset 0 0 20px rgba(0,0,0,.6)}
+
+  /* lace */
+  .lace{
+    position:relative;height:26px;margin-top:-25px;z-index:3;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='26'%3E%3Cpath fill-rule='evenodd' fill='%23f3eedd' d='M0 26V12a9 9 0 0 1 18 0a9 9 0 0 1 18 0V26Z M9 15.5a2.2 2.2 0 1 0 .01 0Z M27 15.5a2.2 2.2 0 1 0 .01 0Z M18 20a1.4 1.4 0 1 0 .01 0Z M0 20a1.4 1.4 0 1 0 .01 0Z'/%3E%3Ccircle cx='9' cy='6' r='1.6' fill='%23f3eedd'/%3E%3Ccircle cx='27' cy='6' r='1.6' fill='%23f3eedd'/%3E%3C/svg%3E") repeat-x bottom left;
+  }
+  .lace.flip{transform:scaleY(-1);margin-top:0;margin-bottom:-25px}
+
+  /* ---------- INTRO ---------- */
+  .intro{position:relative;padding:172px 30px 20px;text-align:center}
+  .eyebrow{
+    display:inline-block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--crimson);
+  }
+  .eyebrow::before{content:"[ "}.eyebrow::after{content:" ]"}
+  .intro p.lead{
+    margin-top:14px;font-family:"Poppins",sans-serif;font-weight:500;font-size:21px;line-height:1.28;letter-spacing:-.035em;color:var(--forest);
+  }
+  .intro p.lead em{font-family:"Pinyon Script",cursive;font-style:normal;font-weight:400;font-size:31px;letter-spacing:0;color:var(--wine);line-height:.8}
+  .intro p.small{margin-top:14px;font-size:14px;line-height:1.6;color:#4b5541}
+  .intro p.small b{font-weight:600;color:var(--wine)}
+
+  /* ---------- LINKS ---------- */
+  .links{position:relative;padding:22px 24px 46px}
+  .script-h{
+    text-align:center;font-family:"Pinyon Script",cursive;font-size:50px;line-height:1;color:var(--forest);
+  }
+  .script-h small{display:block;font-family:"Poppins",sans-serif;font-size:11px;letter-spacing:.24em;text-transform:uppercase;font-weight:600;color:var(--moss);margin-top:2px}
+  nav{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+  .link{
+    position:relative;display:flex;align-items:center;gap:14px;
+    padding:13px 16px;text-decoration:none;color:var(--ink);
+    background:#fbf8ee;
+    box-shadow:0 1px 0 rgba(0,0,0,.04),0 8px 20px -10px rgba(47,74,42,.45);
+    transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+  }
+  .link::before{content:"";position:absolute;inset:5px;border:1px dashed rgba(122,26,38,.45);pointer-events:none}
+  .link:hover{transform:translateY(-2px) rotate(-.4deg);background:#fffdf5;box-shadow:0 14px 26px -12px rgba(47,74,42,.6)}
+  .link:focus-visible{outline:2px solid var(--crimson);outline-offset:3px}
+  .ico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--paper)}
+  .ico svg{width:19px;height:19px}
+  .txt{flex:1;min-width:0;display:flex;flex-direction:column}
+  .txt b{font-family:"Poppins",sans-serif;font-weight:600;font-size:17px;letter-spacing:-.04em;line-height:1.15;color:var(--forest)}
+  .txt small{font-size:12.5px;color:#6a705f;margin-top:1px}
+  .arr{flex:none;font-family:"Poppins";font-size:18px;color:var(--crimson);transition:transform .2s}
+  .link:hover .arr{transform:translate(3px,-3px)}
+
+  .rose{position:absolute;width:150px;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(36,48,31,.28))}
+
+  /* ---------- CLOUDS ---------- */
+  .clouds{
+    position:relative;height:190px;margin:-10px 0;z-index:4;
+    background:url("clouds.webp") center 40%/cover no-repeat;
+    clip-path:polygon(0.00% 2.91%,2.17% 1.36%,4.35% 5.86%,6.52% 0.65%,8.70% 4.82%,10.87% 3.29%,13.04% 0.52%,15.22% 4.57%,17.39% 0.34%,19.57% 3.90%,21.74% 0.63%,23.91% 0.82%,26.09% 3.82%,28.26% 7.44%,30.43% 1.11%,32.61% 2.01%,34.78% 5.65%,36.96% 8.53%,39.13% 5.19%,41.30% 3.57%,43.48% 8.79%,45.65% 0.42%,47.83% 7.73%,50.00% 2.61%,52.17% 1.30%,54.35% 1.06%,56.52% 2.78%,58.70% 7.35%,60.87% 1.63%,63.04% 5.23%,65.22% 5.75%,67.39% 3.35%,69.57% 4.93%,71.74% 0.57%,73.91% 0.54%,76.09% 1.85%,78.26% 6.12%,80.43% 3.85%,82.61% 2.83%,84.78% 5.27%,86.96% 4.08%,89.13% 2.70%,91.30% 7.15%,93.48% 6.29%,95.65% 2.20%,97.83% 5.17%,100.00% 4.73%,100.00% 92.12%,97.83% 93.43%,95.65% 97.41%,93.48% 91.18%,91.30% 98.94%,89.13% 96.24%,86.96% 93.19%,84.78% 98.63%,82.61% 95.60%,80.43% 99.65%,78.26% 93.99%,76.09% 93.12%,73.91% 94.84%,71.74% 92.12%,69.57% 97.18%,67.39% 93.74%,65.22% 94.65%,63.04% 94.78%,60.87% 95.89%,58.70% 92.44%,56.52% 91.50%,54.35% 95.73%,52.17% 94.02%,50.00% 99.45%,47.83% 93.69%,45.65% 94.18%,43.48% 91.06%,41.30% 92.60%,39.13% 97.44%,36.96% 96.53%,34.78% 93.98%,32.61% 99.80%,30.43% 95.84%,28.26% 98.49%,26.09% 98.95%,23.91% 99.47%,21.74% 93.09%,19.57% 98.84%,17.39% 97.77%,15.22% 96.48%,13.04% 92.16%,10.87% 99.27%,8.70% 95.96%,6.52% 95.06%,4.35% 92.05%,2.17% 92.63%,0.00% 92.22%);
+    filter:saturate(.55) brightness(1.32) contrast(.92) sepia(.12);
+  }
+
+  /* ---------- BOOK ---------- */
+  .book{
+    position:relative;padding:70px 22px 96px;
+    background:url("oxbow.webp") 62% center/cover no-repeat;
+  }
+  .book::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,28,16,.15),rgba(20,28,16,.35))}
+  .angels{
+    position:relative;z-index:2;display:block;margin:0 auto -34px;width:210px;aspect-ratio:1527/610;
+    border-radius:999px;object-fit:cover;
+    border:7px solid transparent;
+    background:linear-gradient(#000,#000) padding-box,linear-gradient(135deg,#6f4a12,#f7dd8c 35%,#9a6d22 60%,#e8bf5e) border-box;
+    box-shadow:0 12px 28px rgba(0,0,0,.45);
+  }
+  .card{
+    position:relative;z-index:1;background:var(--paper);
+    padding:58px 26px 34px;text-align:center;
+    clip-path:polygon(0.00% 0.45%,2.50% 0.66%,5.00% 0.57%,7.50% 1.41%,10.00% 1.53%,12.50% 0.24%,15.00% 0.28%,17.50% 0.37%,20.00% 0.37%,22.50% 0.78%,25.00% 0.94%,27.50% 0.42%,30.00% 0.01%,32.50% 0.67%,35.00% 0.59%,37.50% 0.91%,40.00% 1.52%,42.50% 1.10%,45.00% 0.82%,47.50% 0.99%,50.00% 1.08%,52.50% 0.09%,55.00% 1.44%,57.50% 1.25%,60.00% 1.40%,62.50% 1.28%,65.00% 0.63%,67.50% 0.64%,70.00% 0.17%,72.50% 1.01%,75.00% 0.10%,77.50% 0.11%,80.00% 0.33%,82.50% 0.26%,85.00% 0.54%,87.50% 0.08%,90.00% 0.00%,92.50% 0.24%,95.00% 0.16%,97.50% 0.58%,100.00% 0.04%,100.00% 98.60%,97.50% 99.02%,95.00% 99.76%,92.50% 99.60%,90.00% 99.44%,87.50% 99.42%,85.00% 99.80%,82.50% 98.64%,80.00% 98.41%,77.50% 99.25%,75.00% 99.23%,72.50% 99.86%,70.00% 99.84%,67.50% 99.45%,65.00% 99.58%,62.50% 98.67%,60.00% 99.74%,57.50% 99.96%,55.00% 98.48%,52.50% 99.15%,50.00% 99.77%,47.50% 99.13%,45.00% 99.96%,42.50% 99.16%,40.00% 98.43%,37.50% 98.62%,35.00% 98.89%,32.50% 99.58%,30.00% 99.41%,27.50% 99.73%,25.00% 98.76%,22.50% 99.15%,20.00% 98.75%,17.50% 99.47%,15.00% 99.64%,12.50% 98.70%,10.00% 98.42%,7.50% 98.64%,5.00% 98.71%,2.50% 98.69%,0.00% 98.82%);
+    box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .card::before{content:"";position:absolute;inset:12px;border:1px dashed rgba(122,26,38,.4);pointer-events:none}
+  .card .eyebrow{color:var(--crimson)}
+  .card .soon{display:block;font-family:"Pinyon Script",cursive;font-size:33px;line-height:1;color:var(--wine);margin-top:10px}
+  .card h2{
+    margin-top:8px;font-family:"Poppins",sans-serif;font-weight:600;
+    font-size:38px;line-height:.98;letter-spacing:-.065em;color:var(--forest);
+  }
+  .card .by{margin-top:10px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--moss)}
+  .card .by span{font-family:"Pinyon Script",cursive;font-size:24px;letter-spacing:0;text-transform:none;color:var(--wine);font-weight:400;vertical-align:-3px;margin-left:2px}
+  .card p.blurb{margin-top:16px;font-size:14.5px;line-height:1.6;color:#4b5541}
+  .offer{
+    margin:22px auto 0;display:inline-flex;align-items:center;gap:12px;
+    padding:10px 18px;border:1px solid var(--gold);background:#fbf3dc;
+  }
+  .offer strong{font-family:"Poppins",sans-serif;font-size:34px;font-weight:700;letter-spacing:-.07em;color:var(--crimson);line-height:1}
+  .offer span{text-align:left;font-size:12px;line-height:1.35;font-weight:500;color:var(--ink)}
+  .cta{
+    margin-top:22px;display:flex;justify-content:center;align-items:center;gap:10px;
+    padding:15px 20px;background:var(--wine);color:var(--paper);text-decoration:none;
+    font-family:"Poppins",sans-serif;font-weight:600;font-size:16px;letter-spacing:-.03em;
+    box-shadow:0 10px 22px -8px rgba(122,26,38,.7);transition:transform .2s, background .2s;
+  }
+  .cta:hover{transform:translateY(-2px);background:#8f1f2d}
+  .cta:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .card .note{margin-top:14px;font-size:12.5px;color:#6a705f;line-height:1.5}
+  .card .note a{color:var(--wine);font-weight:600}
+
+  footer{
+    position:relative;text-align:center;padding:30px 20px 38px;background:var(--forest);color:var(--paper);
+  }
+  footer .sig{font-family:"Pinyon Script",cursive;font-size:36px;line-height:1}
+  footer .credits{font-size:9.5px;opacity:.5;margin-bottom:14px;letter-spacing:.02em}
+  footer small{display:block;margin-top:8px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+
+  /* entrance */
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .hello,.roles,.intro>*,.link{animation:rise .7s ease both}
+  .roles{animation-delay:.15s}
+  .link:nth-child(1){animation-delay:.1s}.link:nth-child(2){animation-delay:.16s}.link:nth-child(3){animation-delay:.22s}.link:nth-child(4){animation-delay:.28s}.link:nth-child(5){animation-delay:.34s}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+  @media (max-width:380px){
+    .hello h1{font-size:116px}.hello h1 span{font-size:96px}
+    .card h2{font-size:33px}
+  }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<div class="page">
+
+  <header class="hero">
+    <div class="topbar">
+      <span>@armgrnm</span>
+      <span class="mono" aria-hidden="true">A</span>
+      <span>Metro Manila</span>
+    </div>
+
+    <div class="hello">
+      <span class="hi">Hi, I'm</span>
+      <h1>Air!</h1>
+    </div>
+    <p class="roles">Multimedia artist <i>✦</i> Content designer<br>Social media specialist</p>
+
+    <div class="frame">
+      <img src="air.webp" alt="Air in a white beret and olive cardigan, smiling">
+    </div>
+  </header>
+  <div class="lace" aria-hidden="true"></div>
+
+  <section class="intro">
+    <img class="rose" src="rose.webp" alt="" aria-hidden="true" style="right:-62px;top:40px;width:130px;transform:rotate(-28deg) scaleX(-1)">
+    <span class="eyebrow">nice to meet you</span>
+    <p class="lead">I make pretty things for the internet and write the&nbsp;<em>soft stuff</em> on the side.</p>
+    <p class="small">Airie Mae Geronimo, but everyone calls me Air. Designer by night, poet by night, <b>Colette</b> by night. Mornings? Never met her. 🌙</p>
+  </section>
+
+  <section class="links">
+    <img class="rose" src="rose.webp" alt="" aria-hidden="true" style="left:-58px;top:-10px;transform:rotate(18deg)">
+    <h2 class="script-h">Find me<small>around the internet</small></h2>
+    <nav aria-label="Links">
+      <a class="link" href="https://geronimuse.com" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.8 3.2 2.8 15.2 0 18.4M12 2.8c-2.8 3.2-2.8 15.2 0 18.4"/></svg></span>
+        <span class="txt"><b>My website</b><small>geronimuse.com</small></span><span class="arr">↗</span>
+      </a>
+      <a class="link" href="https://www.instagram.com/armgrnm/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span>
+        <span class="txt"><b>Instagram</b><small>@armgrnm</small></span><span class="arr">↗</span>
+      </a>
+      <a class="link" href="https://www.tiktok.com/@armgrnm" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.2 2.5h3.1c.2 1.9 1.6 3.6 3.7 3.8v3.1c-1.4 0-2.7-.4-3.8-1.1v6.6c0 3.4-2.7 6.1-6.1 6.1S5 18.3 5 14.9s2.7-6.1 6.1-6.1c.3 0 .6 0 .9.1V12c-.3-.1-.6-.1-.9-.1-1.6 0-3 1.3-3 3s1.3 3 3 3 3-1.3 3-3V2.5z"/></svg></span>
+        <span class="txt"><b>TikTok</b><small>@armgrnm</small></span><span class="arr">↗</span>
+      </a>
+      <a class="link" href="https://www.facebook.com/profile.php?id=100010445460621" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.6 21.5v-8h2.7l.4-3.2h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.7v3.2h2.7v8h3.2z"/></svg></span>
+        <span class="txt"><b>Facebook</b><small>Airie Mae Geronimo</small></span><span class="arr">↗</span>
+      </a>
+      <a class="link" href="https://www.linkedin.com/in/airie-mae-geronimo-4aa204272/" target="_blank" rel="noopener">
+        <span class="ico"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="9" width="3.6" height="11.5" rx=".6"/><circle cx="5.3" cy="5.3" r="2.1"/><path d="M9.6 9h3.4v1.6c.6-1 1.9-1.9 3.8-1.9 3 0 4 1.9 4 4.9v6.9h-3.6v-6.1c0-1.5-.3-2.7-1.9-2.7s-2.1 1.2-2.1 2.7v6.1H9.6V9z"/></svg></span>
+        <span class="txt"><b>LinkedIn</b><small>Airie Mae Geronimo</small></span><span class="arr">↗</span>
+      </a>
+    </nav>
+  </section>
+
+  <div class="clouds" aria-hidden="true"></div>
+
+  <section class="book" id="book">
+    <img class="angels" src="angels.webp" alt="Two cherubs, detail from Raphael's Sistine Madonna">
+    <div class="card">
+      <span class="eyebrow">a little announcement</span>
+      <span class="soon">My first book is coming</span>
+      <h2>hidden letters of the heart</h2>
+      <p class="by">a poetry collection by <span>Colette</span></p>
+      <p class="blurb">Poems I've been quietly keeping for years, finally out in the world. Launching <b>January&nbsp;2027</b>.</p>
+      <div class="offer"><strong>20%</strong><span>off when you<br>pre-order now</span></div>
+      <a class="cta" href="https://ig.me/m/armgrnm" target="_blank" rel="noopener">DM me to pre-order <span aria-hidden="true">✉</span></a>
+      <p class="note">Questions, gifts or bulk orders? <a href="https://ig.me/m/armgrnm" target="_blank" rel="noopener">Send me a DM</a> anytime.</p>
+    </div>
+    <img class="rose" src="rose.webp" alt="" aria-hidden="true" style="right:-46px;bottom:-58px;width:120px;transform:rotate(-22deg) scaleX(-1);z-index:3">
+  </section>
+
+  <footer>
+    <p class="credits">Paintings: Constable, Cole, Raphael &amp; Redouté (public domain)</p>
+    <div class="sig">with love, Air</div>
+    <small>✦ made in Metro Manila ✦</small>
+  </footer>
+</div>
+</body>
+</html>
